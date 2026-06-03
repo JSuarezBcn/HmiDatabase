@@ -135,6 +135,7 @@
     <Folder Include="Imports\Videos" />
     <Folder Include="KeyboardLayouts\" />
     <Folder Include="Localization" />
+    <Folder Include="JS" />
     <Folder Include="Server\TcHmiDatabase" />
     <Folder Include="Themes" />
     <Folder Include="Themes\Base-Dark\Images\" />
@@ -146,6 +147,13 @@
     <Folder Include="Properties" />
     <Content Include=".eslintrc.json">
       <Visible>false</Visible>
+    </Content>
+    <Content Include="JS\QueryParam.function.json">
+      <SubType>Content</SubType>
+      <DependentUpon>JS\QueryParam.js</DependentUpon>
+    </Content>
+    <Content Include="JS\QueryParam.js">
+      <SubType>Content</SubType>
     </Content>
     <Content Include="Server\TcHmiDatabase\TcHmiDatabase.Config.default.json">
       <SubType>Content</SubType>

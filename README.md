@@ -84,7 +84,7 @@ En este ejemplo se ha creado una consulta llamada _SuperiorAParam_ con esta cons
 
 3. En la pestaña de Diagnostics podemos comprobar si la consulta es correcta. 
 
-![image](./capturas/HmiDatabase_008.png)
+![image](./capturas/HmiDatabase_010.png)
 
 4. Ahora se puede mapear la consulta como otro símbolo más como se ha hecho en el caso anterior. 
 
@@ -104,6 +104,8 @@ console.log(symVal);
        function (data) {
            if (data && data.error === TcHmi.Errors.NONE) {
                console.log('Consulta SQL con parámetro correcta');
+	       //Representar el resulado en el DataGrid que tiene mapeado en el campo SrcData la variable interna ResultGrid
+               TcHmi.Symbol.writeEx('%i%ResultGrid%/i%', data.results[0].value);
            } else {
                console.error('Error de consulta SQL con parámetros');
            }
