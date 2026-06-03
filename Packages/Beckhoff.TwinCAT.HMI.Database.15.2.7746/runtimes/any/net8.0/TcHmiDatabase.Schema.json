@@ -1,0 +1,101 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "databaseConnection": {
+      "type": "object",
+      "description": "databaseConnectionDescription",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "connectionString": {
+            "type": "string",
+            "format": "multiline",
+            "description": "connectionStringDescription"
+          },
+          "password": {
+            "type": "string",
+            "format": "masked",
+            "description": "passwordDescription"
+          },
+          "browseBaseTables": {
+            "type": "boolean",
+            "default": false,
+            "description": "browseBaseTablesDescription"
+          },
+          "connectionTimeout": {
+            "type": "integer",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 300,
+            "description": "connectionTimeoutDescription"
+          },
+          "queries": {
+            "type": "object",
+            "description": "queriesDescription",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string",
+                  "format": "sql",
+                  "description": "queryDescription"
+                },
+                "parameter": {
+                  "type": "object",
+                  "description": "parameterDescription",
+                  "additionalProperties": {
+                    "type": "object",
+                    "properties": {
+                      "parameterType": {
+                        "type": "string",
+                        "description": "parameterTypeDescription",
+                        "enum": [
+                          "string",
+                          "integer",
+                          "number",
+                          "boolean"
+                        ],
+                        "options": [
+                          {
+                            "label": "string",
+                            "value": "string"
+                          },
+                          {
+                            "label": "integer",
+                            "value": "integer"
+                          },
+                          {
+                            "label": "number",
+                            "value": "number"
+                          },
+                          {
+                            "label": "boolean",
+                            "value": "boolean"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "parameterType"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "query",
+                "parameter"
+              ]
+            }
+          }
+        },
+        "required": [
+          "connectionString",
+          "queries",
+          "browseBaseTables",
+          "connectionTimeout"
+        ]
+      }
+    }
+  }
+}

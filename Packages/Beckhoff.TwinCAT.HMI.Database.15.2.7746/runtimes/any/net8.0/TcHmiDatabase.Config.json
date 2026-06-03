@@ -1,0 +1,93 @@
+{
+  "$schema": "../../../TcHmiSrv/schema/ExtensionSettings.Schema.json",
+  "guid": "92AA02E5-F665-4B61-8CD5-16D5DE8464E5",
+  "version": "14.5.12.0",
+  "configVersion": "1.0.0.0",
+  "visibility": "AlwaysShow",
+  "policies": [
+    "StrictPropertyValidation",
+    "StrictConfigListenerFilter"
+  ],
+  "symbols": {
+    "Diagnostics": {
+      "readValue": {
+        "function": true,
+        "type": "object",
+        "properties": {
+          "connectionState": {
+            "propertyOrder": 1,
+            "type": "string",
+            "enum": [
+              "Connected",
+              "Not Connected",
+              "Pending"
+            ],
+            "readOnly": true
+          },
+          "domainState": {
+            "propertyOrder": 2,
+            "type": "string",
+            "enum": [
+              "Good",
+              "Bad"
+            ]
+          },
+          "domainError": {
+            "propertyOrder": 3,
+            "type": "string",
+            "format": "multiline"
+          },
+          "connections": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "connectionState": {
+                  "type": "string"
+                },
+                "connectionError": {
+                  "type": "string",
+                  "format": "multiline"
+                },
+                "queries": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "connectionState",
+                "queries"
+              ]
+            }
+          }
+        },
+        "required": [
+          "domainState",
+          "connections"
+        ]
+      }
+    },
+    "ListSymbols": {
+      "readValue": {
+        "function": true
+      }
+    },
+    "GetSchema": {
+      "writeValue": {
+        "type": "string"
+      },
+      "readValue": {
+        "function": true
+      }
+    }
+  },
+  "dotNetTargetFramework": "net8.0",
+  "dotNetTargetFrameworkVersion": "v3.0",
+  "dotNetPlatformTarget": "AnyCPU",
+  "dotNetConfiguration": "Release",
+  "packageVersion": "15.2.7746",
+  "productVersion": "14.5.12.0",
+  "signature": "XpiTZv2F7+wiqL18FxH2yVlFG7Uc4XRI85KMiBuAP05GUPHTycrhTh/w+UQUz/1CO/tblZUP+L2K69WRqW4npeYcZjrKjaTu1svANVSofV3+34E/JhJm3VuUA0ILiR/oSgoFkfkJ771NGRqc6w2WG7iazcMttufgd6f9PRZmH7b90yA/gPpS5liFDGUMxyPvBRW0kd2/PeGgKO3qknhmrPlaKdiifn86+adeDFw55ne8Ka6uVOrLYDJdCMx/x3tEnpuIXlT7L+8urgtkIqPaSg6xLNdCPy7bo4+dV/nXRSWcX3GyNETanQHByEUSZwuutxxNpUpQqGH5zwkdWKcvQw=="
+}

@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# TcXaeShell Solution File, Format Version 11.00
+VisualStudioVersion = 17.7.34302.85
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FE7A1B72-C5B7-4D7C-BB7D-76384D4DE8E1}") = "HmiDatabase", "HmiDatabase\HmiDatabase.hmiproj", "{EEB5FAB8-8E51-4F9D-9C48-31A0B9C17999}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|TwinCAT HMI = Debug|TwinCAT HMI
+		Release|TwinCAT HMI = Release|TwinCAT HMI
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{EEB5FAB8-8E51-4F9D-9C48-31A0B9C17999}.Debug|TwinCAT HMI.ActiveCfg = Debug|TwinCAT HMI
+		{EEB5FAB8-8E51-4F9D-9C48-31A0B9C17999}.Debug|TwinCAT HMI.Build.0 = Debug|TwinCAT HMI
+		{EEB5FAB8-8E51-4F9D-9C48-31A0B9C17999}.Release|TwinCAT HMI.ActiveCfg = Release|TwinCAT HMI
+		{EEB5FAB8-8E51-4F9D-9C48-31A0B9C17999}.Release|TwinCAT HMI.Build.0 = Release|TwinCAT HMI
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {4D71C035-AC26-4EA0-8488-19DBBE1A5A65}
+	EndGlobalSection
+EndGlobal
