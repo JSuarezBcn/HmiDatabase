@@ -3,14 +3,13 @@
 <head>
   <meta charset="utf-8">
   <title>HmiDatabase</title>
-  <meta name="tchmi-buildtime" content="2026-06-03T16:31:49">
+  <meta name="tchmi-buildtime" content="2026-09-24T22:40:08">
 
   <!-- target-densitydpi=device-dpi -->
   <meta name="viewport" content="initial-scale=1.0"><script>
 	 TCHMI_CONSOLE_LOG_LEVEL  = 2;
 	 TCHMI_CONSOLE_LOG_TCHMISERVER_MESSAGES  = false;
 	 TCHMI_CONSOLE_LOG_ENGINEERING_COM_MESSAGES  = false;
-	 TCHMI_CURRENT_CONTROL_THEME  = "Base";
 </script><script>
 	TCHMI_TARGET_PARTIAL = new URL(window.location.href).searchParams.get('TargetPartial') ?? undefined;
 </script><script>TCHMI_NUGET_METADATA = {
@@ -307,7 +306,8 @@
 </script>
 
 </div>
-<div id="TcHmiButton_1" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiButton" data-tchmi-height="50" data-tchmi-height-unit="px" data-tchmi-left="83" data-tchmi-left-unit="px" data-tchmi-text="lanzar query SQL con parametro Value" data-tchmi-top="443" data-tchmi-top-unit="px" data-tchmi-width="100" data-tchmi-width-unit="px" data-tchmi-word-wrap="True">
+<div id="TcHmiButton_1" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiButton" data-tchmi-height="65" data-tchmi-height-unit="px" data-tchmi-left="73" data-tchmi-left-unit="px" data-tchmi-text="lanzar query SQL con parametro Value \n
+codigo JS en evento" data-tchmi-top="429" data-tchmi-top-unit="px" data-tchmi-width="120" data-tchmi-width-unit="px" data-tchmi-word-wrap="True">
 
 <script data-tchmi-target-attribute="data-tchmi-trigger" type="application/json">
 [
@@ -463,7 +463,7 @@
           "   TcHmi.Server.writeSymbolEx(",
           "       'TcHmiDatabase.testdb.InsertarNuevaLinea',",
           "       { rValue: symVal },",
-          "       null,",
+          "       { timeout: 2000 },",
           "       function (data) {",
           "           if (data && data.error === TcHmi.Errors.NONE) {",
           "               console.log('Insertada nueva linea SQL');",
@@ -474,13 +474,37 @@
         ],
         "asyncWait": true,
         "waitMode": "Synchronous"
+      },
+      {
+        "objectType": "Function",
+        "active": false,
+        "fn": "TcHmi.Functions.HmiDatabase.QueryParam",
+        "fnParams": [
+          {
+            "objectType": "StaticValue",
+            "valueType": "tchmi:general#/definitions/String",
+            "value": "TcHmiDatabase.testdb.InsertarNuevaLinea"
+          },
+          {
+            "objectType": "StaticValue",
+            "valueType": "tchmi:general#/definitions/String",
+            "value": "rValue"
+          },
+          {
+            "objectType": "StaticValue",
+            "valueType": "tchmi:general#/definitions/Number",
+            "value": 17.0
+          }
+        ],
+        "asyncWait": true
       }
     ]
   }
 ]
 </script>
 </div>
-<div id="TcHmiButton_3" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiButton" data-tchmi-height="50" data-tchmi-height-unit="px" data-tchmi-left="73" data-tchmi-left-unit="px" data-tchmi-text="Ejecuta consulta SQL con parametro Value" data-tchmi-top="503" data-tchmi-top-unit="px" data-tchmi-width="120" data-tchmi-width-unit="px" data-tchmi-word-wrap="True">
+<div id="TcHmiButton_3" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiButton" data-tchmi-height="65" data-tchmi-height-unit="px" data-tchmi-left="73" data-tchmi-left-unit="px" data-tchmi-text="Ejecuta consulta SQL con parametro Value\n
+codigo JS en funcion" data-tchmi-top="503" data-tchmi-top-unit="px" data-tchmi-width="120" data-tchmi-width-unit="px" data-tchmi-word-wrap="True">
 
 <script data-tchmi-target-attribute="data-tchmi-trigger" type="application/json">
 [

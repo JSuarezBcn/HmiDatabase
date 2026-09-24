@@ -3279,6 +3279,25 @@
             },
             "USEMAPPING": true
         },
+        "TcHmiDatabase.testdb.InsertarNuevaLinea": {
+            "ACCESS": 3,
+            "DOMAIN": "TcHmiDatabase",
+            "DYNAMIC": true,
+            "MAPPING": "testdb::InsertarNuevaLinea",
+            "SCHEMA": {
+                "function": true,
+                "type": "integer",
+                "writeValue": {
+                    "properties": {
+                        "rValue": {
+                            "type": "number"
+                        }
+                    },
+                    "type": "object"
+                }
+            },
+            "USEMAPPING": true
+        },
         "TcHmiDatabase.testdb.SuperiorAParam": {
             "ACCESS": 3,
             "DOMAIN": "TcHmiDatabase",
@@ -4123,6 +4142,7 @@
                 "Logout": 3,
                 "SetLocale": 3,
                 "SubscribeEvents": 3,
+                "TcHmiDatabase.testdb.InsertarNuevaLinea": 3,
                 "TcHmiDatabase.testdb.SuperiorAParam": 3,
                 "TcHmiDatabase.testdb.Tiempo": 3,
                 "TcHmiDatabase.testdb.valores": 3,
