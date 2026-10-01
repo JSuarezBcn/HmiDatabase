@@ -2,8 +2,8 @@
     "databaseConnection": {
         "testdb": {
             "browseBaseTables": true,
-            "connectionString": "Driver={MySQL ODBC 9.6 UNICODE Driver};Server=192.168.1.105;Database=testdb;User=root;Password=beckhoff123;Option=3;",
-            "connectionTimeout": 10,
+            "connectionString": "Driver={MySQL ODBC 9.6 UNICODE Driver};Server=10.55.2.22;Database=testdb;User=root;Password=beckhoff123;Option=3;",
+            "connectionTimeout": 5,
             "password": "AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAZWamw4qffEC58PHQT3nZPwAAAAACAAAAAAAQZgAAAAEAACAAAAB1VqWqm1jQVgw2JP2dX8Uab/9KXlsfeuXO/deX5DUjdQAAAAAOgAAAAAIAACAAAAADtSLhpP0gZeoohWrG0XjyGAUHLOyMgSw1s1Vxz7n04RAAAABZnvXMcJum+QcAZCg6ovbrQAAAAPqzs/3X/fWUSLlslONMaIJbaIDdA01yPQEMJTPa8TI2DTujvUOBgAmKQ6C5xe3mFFSGngQT4NZE/my2JZNiroU=",
             "queries": {
                 "InsertarNuevaLinea": {

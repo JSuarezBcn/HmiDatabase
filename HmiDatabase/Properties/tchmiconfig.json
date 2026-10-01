@@ -102,14 +102,153 @@
         "type": "tchmi:general#/definitions/Number",
         "persist": false,
         "readonly": false
+      },
+      "dbConnectionState": {
+        "value": false,
+        "type": "tchmi:general#/definitions/BOOL",
+        "persist": false,
+        "readonly": false
+      },
+      "dbErrorCode": {
+        "value": 0.0,
+        "type": "tchmi:general#/definitions/Number",
+        "persist": false,
+        "readonly": false
       }
     },
     "themedResources": {},
     "timer": {},
     "package": {}
   },
-  "intervals": {},
-  "trigger": [],
+  "intervals": {
+    "checkDbStatus": {
+      "interval": 2000,
+      "actions": [
+        {
+          "objectType": "Function",
+          "active": true,
+          "fn": "TcHmi.Functions.Beckhoff.Log",
+          "fnParams": [
+            {
+              "objectType": "StaticValue",
+              "valueType": "tchmi:framework#/definitions/TcHmi.Functions.Beckhoff.Log.Level",
+              "value": "Debug"
+            },
+            {
+              "objectType": "StaticValue",
+              "valueType": "tchmi:general#/definitions/String",
+              "value": "'timer disparado'"
+            },
+            {
+              "objectType": "StaticValue",
+              "valueType": "tchmi:general#/definitions/String",
+              "value": ""
+            }
+          ],
+          "asyncWait": true
+        },
+        {
+          "objectType": "Condition",
+          "active": false,
+          "parts": [
+            {
+              "if": [
+                {
+                  "compare1": {
+                    "objectType": "Symbol",
+                    "valueType": "object",
+                    "symbolExpression": "%s%TcHmiDatabase.Diagnostics.connections.testdb.connectionState%/s%"
+                  },
+                  "compare2": {
+                    "objectType": "FunctionExpression",
+                    "functionExpression": "'Good'"
+                  },
+                  "compareOperator": "==",
+                  "logic": null
+                }
+              ],
+              "then": [
+                {
+                  "objectType": "WriteToSymbol",
+                  "active": true,
+                  "symbolExpression": "%i%dbConnectionState%/i%",
+                  "value": {
+                    "objectType": "StaticValue",
+                    "valueType": "tchmi:general#/definitions/BOOL",
+                    "value": true
+                  },
+                  "asyncWait": true
+                },
+                {
+                  "objectType": "Function",
+                  "active": true,
+                  "fn": "TcHmi.Functions.Beckhoff.Log",
+                  "fnParams": [
+                    {
+                      "objectType": "StaticValue",
+                      "valueType": "tchmi:framework#/definitions/TcHmi.Functions.Beckhoff.Log.Level",
+                      "value": "Info"
+                    },
+                    {
+                      "objectType": "Symbol",
+                      "valueType": "tchmi:general#/definitions/String",
+                      "symbolExpression": "%s%TcHmiDatabase.Diagnostics.connections.testdb.connectionState%/s%"
+                    },
+                    {
+                      "objectType": "StaticValue",
+                      "valueType": "tchmi:general#/definitions/String",
+                      "value": ""
+                    }
+                  ],
+                  "asyncWait": true
+                }
+              ]
+            },
+            {
+              "else": [
+                {
+                  "objectType": "WriteToSymbol",
+                  "active": true,
+                  "symbolExpression": "%i%dbConnectionState%/i%",
+                  "value": {
+                    "objectType": "StaticValue",
+                    "valueType": "tchmi:general#/definitions/BOOL",
+                    "value": false
+                  },
+                  "asyncWait": true
+                },
+                {
+                  "objectType": "Function",
+                  "active": true,
+                  "fn": "TcHmi.Functions.Beckhoff.Log",
+                  "fnParams": [
+                    {
+                      "objectType": "StaticValue",
+                      "valueType": "tchmi:framework#/definitions/TcHmi.Functions.Beckhoff.Log.Level",
+                      "value": "Info"
+                    },
+                    {
+                      "objectType": "Symbol",
+                      "valueType": "tchmi:general#/definitions/String",
+                      "symbolExpression": "%s%TcHmiDatabase.Diagnostics.connections.testdb.connectionState%/s%"
+                    },
+                    {
+                      "objectType": "StaticValue",
+                      "valueType": "tchmi:general#/definitions/String",
+                      "value": ""
+                    }
+                  ],
+                  "asyncWait": true
+                }
+              ]
+            }
+          ],
+          "asyncWait": true
+        }
+      ]
+    }
+  },
+  "trigger": null,
   "actionTemplates": [],
   "languages": {
     "de": "Localization/de.localization",

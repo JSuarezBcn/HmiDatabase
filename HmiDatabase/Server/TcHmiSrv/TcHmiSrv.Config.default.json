@@ -3252,6 +3252,24 @@
             },
             "USEMAPPING": true
         },
+        "TcHmiDatabase.Diagnostics.connections.testdb.connectionState": {
+            "ACCESS": 3,
+            "DOMAIN": "TcHmiDatabase",
+            "DYNAMIC": true,
+            "MAPPING": "Diagnostics",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "type": "string"
+                    },
+                    {
+                        "function": true
+                    }
+                ]
+            },
+            "SUBSYMBOL_MAPPING": "::connections::testdb::connectionState",
+            "USEMAPPING": true
+        },
         "TcHmiDatabase.GetSchema": {
             "ACCESS": 3,
             "DOMAIN": "TcHmiDatabase",
@@ -4142,6 +4160,7 @@
                 "Logout": 3,
                 "SetLocale": 3,
                 "SubscribeEvents": 3,
+                "TcHmiDatabase.Diagnostics.connections.testdb.connectionState": 3,
                 "TcHmiDatabase.testdb.InsertarNuevaLinea": 3,
                 "TcHmiDatabase.testdb.SuperiorAParam": 3,
                 "TcHmiDatabase.testdb.Tiempo": 3,

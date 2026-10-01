@@ -31,8 +31,6 @@
     "targetDirectory": "",
     "deleteAllFilesBeforePublish": false,
     "deleteExtensionDataBeforePublish": false,
-    "alwaysPublishLocalServerConfiguration": true,
-    "temporaryPublishWithoutServerConfiguration": false,
     "abortOnErrors": true,
     "createPublishLog": false,
     "encryptedTcHmiServerPassword": null,

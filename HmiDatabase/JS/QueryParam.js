@@ -9,20 +9,33 @@
             function QueryParam(querySymbol, param, value, ctx) {
 
                 var parameters = { [param]: value };
-                console.log(parameters);
-                // Escribe en la query "SuperiorAParam" el valor del parámetro Value
+                var errorMessage;
+                var errorCode;
+
+                // Escribe en la query 
                 TcHmi.Server.writeSymbolEx(
                     querySymbol,
                     parameters,
-                    null,
+                    { timeout: 2000 },
                     function (data) {
                         if (data && data.error === TcHmi.Errors.NONE) {
+                            console.log('Query SQL:', data);
+                            errorCode = data.results[0]?.error;
+                            console.log('Code: ', errorCode);
+
                             // Emite el valor filtrado a la variable interna "ResultGrid" con tipo de dato "Object"
                             TcHmi.Symbol.writeEx('%i%ResultGrid%/i%', data.results[0].value);
-                            console.log('Query:', data.results[0].value);
+
                         } else {
-                            console.error('Query parameter error:', data);
+                            errorMessage = data?.details?.message;
+                            errorCode = data?.details?.code;
+                            console.error('Query parameter error: ', data);
+                            console.error('Error :', errorMessage);
+                            console.error('Code :', errorCode);
                         }
+
+                        // escribe estado en variable interna %i%dbErrorCode%/i%
+                        TcHmi.Symbol.writeEx('%i%dbErrorCode%/i%', errorCode);
 	            });
 
             }
